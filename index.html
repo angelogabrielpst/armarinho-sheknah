@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261201">
 </head>
 <body>
   <div class="announcement">Um pouquinho de cor para acompanhar suas ideias ✦</div>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Armarinho SHEK-NÁH, início">
-      <img class="brand-mark brand-logo" src="assets/instagram/logo.jpg" alt="Logo do Armarinho SHEK-NÁH">
+      <img class="brand-mark brand-logo" src="instagram/logo.jpg" alt="Logo do Armarinho SHEK-NÁH">
       <span>Armarinho <i>SHEK-NÁH</i><small>IMPRESSÕES · AVIAMENTOS · ESCOLAR</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
@@ -114,7 +114,7 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#inicio"><img class="brand-mark brand-logo" src="assets/instagram/logo.jpg" alt="Logo do Armarinho SHEK-NÁH"><span>Armarinho <i>SHEK-NÁH</i><small>IMPRESSÕES · AVIAMENTOS · ESCOLAR</small></span></a>
+    <a class="brand footer-brand" href="#inicio"><img class="brand-mark brand-logo" src="instagram/logo.jpg" alt="Logo do Armarinho SHEK-NÁH"><span>Armarinho <i>SHEK-NÁH</i><small>IMPRESSÕES · AVIAMENTOS · ESCOLAR</small></span></a>
     <p>Impressões, aviamentos, material escolar e mais.</p>
     <span>© <span id="currentYear"></span> Armarinho SHEK-NÁH</span>
   </footer>
@@ -137,8 +137,8 @@
       <div class="admin-login" id="adminLogin">
         <div class="admin-lock">✳</div><h3>Que bom ter você por aqui.</h3>
         <p>Entre para organizar os produtos do seu catálogo.</p>
-        <form id="loginForm"><label for="adminPassword">Senha de administrador</label><input id="adminPassword" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required placeholder="Digite sua senha"><button class="button button-dark" type="submit">Entrar <span>↗</span></button></form>
-        <small class="demo-hint">Acesso inicial: <strong>admin123</strong> · Altere ADMIN_PASSWORD em script.js antes de publicar.</small>
+        <form id="loginForm"><label for="adminPassword">Senha de administrador</label><div class="password-field"><input id="adminPassword" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required placeholder="Digite sua senha"><button class="password-toggle" id="toggleAdminPassword" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div><button class="button button-dark" type="submit">Entrar <span>↗</span></button></form>
+        <small class="demo-hint">Senha inicial: <strong>admin123</strong>. Se ela foi alterada no código, use a senha configurada em <code>script.js</code>.</small>
       </div>
       <div class="admin-content" id="adminContent" hidden>
         <div class="admin-notice">As alterações ficam salvas neste navegador. Para compartilhar produtos entre dispositivos, conecte um backend.</div>
@@ -166,6 +166,6 @@
     </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261201"></script>
 </body>
 </html>

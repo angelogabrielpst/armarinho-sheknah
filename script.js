@@ -138,7 +138,7 @@ function renderInstagramPosts() {
   $("#instagramGrid").innerHTML = instagramPosts.map((post) => `
     <article class="instagram-card">
       <a class="instagram-image-link" href="https://www.instagram.com/p/${post.code}/" target="_blank" rel="noopener noreferrer" aria-label="Ver publicação: ${escapeHtml(post.caption)}">
-        <img src="assets/instagram/${post.image}" alt="${escapeHtml(post.alt)}" loading="lazy">
+        <img src="instagram/${post.image}" alt="${escapeHtml(post.alt)}" loading="lazy" decoding="async">
         <span class="instagram-overlay">Ver publicação <span>↗</span></span>
       </a>
       <div class="instagram-card-copy">
@@ -308,10 +308,18 @@ $$("[data-close-admin]").forEach((button) => button.addEventListener("click", cl
 $("#adminModal").addEventListener("click", (event) => {
   if (event.target === $("#adminModal")) closeAdmin();
 });
+$("#toggleAdminPassword").addEventListener("click", () => {
+  const passwordInput = $("#adminPassword");
+  const shouldShowPassword = passwordInput.type === "password";
+  passwordInput.type = shouldShowPassword ? "text" : "password";
+  $("#toggleAdminPassword").textContent = shouldShowPassword ? "Ocultar" : "Mostrar";
+  $("#toggleAdminPassword").setAttribute("aria-label", shouldShowPassword ? "Ocultar senha" : "Mostrar senha");
+  $("#toggleAdminPassword").setAttribute("aria-pressed", String(shouldShowPassword));
+});
 $("#loginForm").addEventListener("submit", (event) => {
   event.preventDefault();
   if ($("#adminPassword").value.trim() !== ADMIN_PASSWORD) {
-    showToast("Senha incorreta. Tente novamente.");
+    showToast("Senha incorreta. Confira o que foi digitado e tente novamente.");
     $("#adminPassword").select();
     return;
   }
