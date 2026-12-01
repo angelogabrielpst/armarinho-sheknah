@@ -94,8 +94,103 @@ function escapeHtml(value) {
   })[character]);
 }
 
+function productIllustration(background, artwork) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340"><rect width="320" height="340" fill="${background}"/><circle cx="266" cy="58" r="44" fill="#ffffff" opacity=".28"/>${artwork}</svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+const starterProductImages = {
+  "starter-1": productIllustration("#f1e4d3", `
+    <ellipse cx="162" cy="286" rx="91" ry="15" fill="#714f45" opacity=".16"/>
+    <g transform="rotate(-8 160 170)">
+      <rect x="77" y="55" width="166" height="224" rx="12" fill="#7a342f"/>
+      <rect x="88" y="63" width="148" height="207" rx="8" fill="#fffaf0"/>
+      <rect x="88" y="63" width="24" height="207" rx="7" fill="#d8ad72"/>
+      <path d="M132 127h78M132 147h78M132 167h63M132 187h72" stroke="#d8c8b5" stroke-width="4" stroke-linecap="round"/>
+      <path d="m171 88 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#bd8054"/>
+    </g>`),
+  "starter-2": productIllustration("#f3e7dd", `
+    <ellipse cx="159" cy="286" rx="92" ry="15" fill="#714f45" opacity=".16"/>
+    <g transform="rotate(-18 110 165)">
+      <rect x="65" y="64" width="32" height="190" rx="15" fill="#c75f5a"/><path d="m65 86 32 0M75 64h12" stroke="#f8d7b4" stroke-width="5"/><path d="m65 241 16 24 16-24" fill="#e8c89f"/>
+    </g>
+    <g transform="rotate(-6 157 160)">
+      <rect x="125" y="48" width="32" height="206" rx="15" fill="#6c8b75"/><path d="m125 73 32 0M135 48h12" stroke="#e9d7bd" stroke-width="5"/><path d="m125 241 16 24 16-24" fill="#d3ae7e"/>
+    </g>
+    <g transform="rotate(8 204 165)">
+      <rect x="185" y="62" width="32" height="192" rx="15" fill="#d49b52"/><path d="m185 86 32 0M195 62h12" stroke="#f5dec0" stroke-width="5"/><path d="m185 241 16 24 16-24" fill="#e8c89f"/>
+    </g>`),
+  "starter-3": productIllustration("#e9e9d7", `
+    <ellipse cx="162" cy="288" rx="97" ry="15" fill="#59634b" opacity=".15"/>
+    <g transform="rotate(-5 160 165)">
+      <rect x="63" y="72" width="194" height="202" rx="12" fill="#7b403d"/>
+      <rect x="75" y="84" width="170" height="177" rx="6" fill="#fffaf0"/>
+      <rect x="75" y="84" width="170" height="37" rx="6" fill="#d8a16c"/>
+      <path d="M105 149v82M145 149v82M185 149v82M225 149v82M92 174h140M92 202h140" stroke="#dfd5c7" stroke-width="3"/>
+      <path d="M101 70v27M131 70v27M161 70v27M191 70v27M221 70v27" stroke="#d7c6a9" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="125" cy="188" r="7" fill="#c87562"/><circle cx="205" cy="216" r="7" fill="#78917b"/>
+    </g>`),
+  "starter-4": productIllustration("#f1e4d3", `
+    <ellipse cx="160" cy="286" rx="91" ry="15" fill="#714f45" opacity=".16"/>
+    <g transform="rotate(7 160 170)">
+      <rect x="76" y="78" width="166" height="190" rx="8" fill="#d7a47c"/>
+      <rect x="68" y="68" width="166" height="190" rx="8" fill="#fffaf0"/>
+      <path d="m200 68 34 34h-34z" fill="#edd8b8"/>
+      <path d="M96 115h105M96 143h105M96 171h88M96 199h103" stroke="#dfd2c2" stroke-width="4" stroke-linecap="round"/>
+      <path d="m144 91 5 9 10 2-8 7 2 10-9-5-9 5 2-10-8-7 10-2z" fill="#c87562"/>
+    </g>`),
+  "starter-5": productIllustration("#f3e7dd", `
+    <ellipse cx="160" cy="286" rx="89" ry="14" fill="#714f45" opacity=".15"/>
+    <g transform="rotate(-12 123 170)">
+      <path d="M84 67h73v198l-36-24-37 24z" fill="#d59370"/>
+      <path d="M104 93c0-15 20-18 20-2 0-16 20-13 20 2 0 15-20 27-20 27s-20-12-20-27z" fill="#fff2df"/>
+      <circle cx="124" cy="156" r="8" fill="#f0c46e"/><ellipse cx="124" cy="139" rx="6" ry="11" fill="#fff2df"/><ellipse cx="124" cy="173" rx="6" ry="11" fill="#fff2df"/><ellipse cx="107" cy="156" rx="11" ry="6" fill="#fff2df"/><ellipse cx="141" cy="156" rx="11" ry="6" fill="#fff2df"/>
+    </g>
+    <g transform="rotate(11 203 170)">
+      <path d="M170 58h67v207l-33-23-34 23z" fill="#748a72"/>
+      <path d="M184 126c0-12 16-14 19-2 3-12 19-10 19 2 0 13-19 24-19 24s-19-11-19-24z" fill="#f6e8cd"/>
+    </g>`),
+  "starter-6": productIllustration("#e9e9d7", `
+    <ellipse cx="161" cy="286" rx="94" ry="15" fill="#59634b" opacity=".16"/>
+    <g transform="rotate(-7 160 165)">
+      <path d="M78 157q0-39 39-39h90q35 0 35 39v67q0 31-35 31h-94q-35 0-35-31z" fill="#c7735e"/>
+      <path d="M78 169h164" stroke="#743e39" stroke-width="7"/>
+      <path d="M103 118v-37q0-14 14-14h28q14 0 14 14v37" fill="none" stroke="#7b403d" stroke-width="10"/>
+      <rect x="145" y="163" width="26" height="13" rx="6" fill="#f4dbb8"/>
+      <circle cx="111" cy="201" r="7" fill="#f4dbb8"/><circle cx="136" cy="201" r="7" fill="#f4dbb8"/><circle cx="161" cy="201" r="7" fill="#f4dbb8"/>
+    </g>`),
+  "starter-7": productIllustration("#f1e4d3", `
+    <ellipse cx="160" cy="286" rx="93" ry="15" fill="#714f45" opacity=".15"/>
+    <g transform="rotate(-9 137 166)">
+      <rect x="77" y="79" width="119" height="168" rx="6" fill="#d49670"/>
+      <rect x="87" y="68" width="119" height="168" rx="6" fill="#fffaf0"/>
+      <path d="M111 128c0-16 22-18 24-2 2-16 24-14 24 2 0 17-24 30-24 30s-24-13-24-30z" fill="#c87562"/>
+      <path d="M108 184h77" stroke="#dfd2c2" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(8 211 178)">
+      <rect x="177" y="112" width="82" height="125" rx="5" fill="#718774"/>
+      <path d="M191 150h53M191 169h53M191 188h35" stroke="#f7ead5" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="218" cy="130" r="8" fill="#e4bd76"/>
+    </g>`),
+  "starter-8": productIllustration("#e9e9d7", `
+    <ellipse cx="159" cy="286" rx="94" ry="15" fill="#59634b" opacity=".15"/>
+    <g transform="rotate(-6 151 172)">
+      <rect x="55" y="103" width="196" height="148" rx="14" fill="#7b403d"/>
+      <rect x="67" y="114" width="172" height="124" rx="9" fill="#ead7b8"/>
+      <rect x="78" y="129" width="150" height="87" rx="7" fill="#fff8e9"/>
+      <circle cx="104" cy="156" r="10" fill="#cf6d5f"/><circle cx="137" cy="156" r="10" fill="#d9a24e"/><circle cx="170" cy="156" r="10" fill="#7c997b"/><circle cx="203" cy="156" r="10" fill="#71859d"/>
+      <circle cx="104" cy="189" r="10" fill="#bd8cbb"/><circle cx="137" cy="189" r="10" fill="#d87373"/><circle cx="170" cy="189" r="10" fill="#a2a563"/><circle cx="203" cy="189" r="10" fill="#dbb56a"/>
+    </g>
+    <g transform="rotate(31 237 116)">
+      <rect x="226" y="53" width="18" height="174" rx="8" fill="#c77d56"/>
+      <path d="m226 56 9-27 9 27" fill="#e6c39b"/>
+      <path d="M226 207h18v20q-9 15-18 0z" fill="#b9a784"/>
+    </g>`),
+};
+
 function productImage(product, extraClass = "") {
-  if (product.image) return `<img class="product-image ${extraClass}" src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy">`;
+  const image = product.image || starterProductImages[product.id];
+  if (image) return `<img class="product-image ${extraClass}" src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">`;
   const tone = Number(String(product.id).replace(/\D/g, "").slice(-1) || 0) % 4;
   return `<div class="product-placeholder tone-${tone} ${extraClass}" role="img" aria-label="${escapeHtml(product.name)}">${escapeHtml(product.symbol || "✳")}</div>`;
 }
@@ -240,7 +335,7 @@ function renderAdminProducts() {
   $("#adminProductCount").textContent = `${products.length} ${products.length === 1 ? "item" : "itens"}`;
   $("#adminProductList").innerHTML = products.map((product) => `
     <div class="admin-product-row">
-      ${product.image ? `<img src="${product.image}" alt="">` : `<div class="product-placeholder">${escapeHtml(product.symbol || "✳")}</div>`}
+      ${productImage(product, "admin-product-image")}
       <div><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.category || "Papelaria")} · ${formatPrice(product.price)}</small></div>
       <button class="delete-product" type="button" data-delete="${escapeHtml(product.id)}">Excluir</button>
     </div>
